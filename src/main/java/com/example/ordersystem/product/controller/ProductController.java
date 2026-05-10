@@ -5,6 +5,7 @@ import com.example.ordersystem.product.dto.ProductRegisterDto;
 import com.example.ordersystem.product.dto.ProductResDto;
 import com.example.ordersystem.product.dto.ProductUpdateStockDto;
 import com.example.ordersystem.product.service.ProductService;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,6 +14,8 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/product")
 public class ProductController {
     private final ProductService productService;
+    @Value("${app.version}")
+    private String version;
 
     public ProductController(ProductService productService) {
         this.productService = productService;
@@ -36,5 +39,10 @@ public class ProductController {
         Product product = productService.updateStockQuantity(productUpdateStockDto);
 
         return new ResponseEntity<>(product.getId(), HttpStatus.OK);
+    }
+
+    @GetMapping("/version")
+    public String version() {
+        return version;
     }
 }
